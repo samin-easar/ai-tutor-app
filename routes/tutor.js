@@ -16,19 +16,22 @@ const protectRoute = (req, res, next) => {
   next();
 };
 
-// Apply protection to all app management views
-router.use(protectRoute);
+/* 
+  NOTE: We removed the global router.use(protectRoute) line from here.
+  Instead, we pass 'protectRoute' directly into individual routes below.
+  This stops it from intercepting and blocking the main Home Page layout!
+*/
 
-// GET Dashboard Layout
-router.get("/dashboard", async (req, res) => {
+// GET Dashboard Layout (Protected)
+router.get("/dashboard", protectRoute, async (req, res) => {
   res.render("dashboard", {
     username: req.session.username,
     path: "dashboard",
   });
 });
 
-// GET Live Chat UI
-router.get("/tutor", async (req, res) => {
+// GET Live Chat UI (Protected)
+router.get("/tutor", protectRoute, async (req, res) => {
   const chatId = req.query.chatId;
   let activeChat = null;
 
@@ -46,8 +49,8 @@ router.get("/tutor", async (req, res) => {
   });
 });
 
-// POST Real-time API message routing pipeline
-router.post("/tutor/message", async (req, res) => {
+// POST Real-time API message routing pipeline (Protected)
+router.post("/tutor/message", protectRoute, async (req, res) => {
   const { message, chatId } = req.body;
   if (!message || message.trim() === "") {
     return res.status(400).json({ error: "Message content cannot be blank" });
@@ -103,8 +106,8 @@ router.post("/tutor/message", async (req, res) => {
   }
 });
 
-// GET Conversation History List view
-router.get("/history", async (req, res) => {
+// GET Conversation History List view (Protected)
+router.get("/history", protectRoute, async (req, res) => {
   try {
     const conversations = await Chat.find({ userId: req.session.userId }).sort({
       updatedAt: -1,
@@ -119,8 +122,8 @@ router.get("/history", async (req, res) => {
   }
 });
 
-// POST Delete Single Conversation Node
-router.post("/history/delete/:id", async (req, res) => {
+// POST Delete Single Conversation Node (Protected)
+router.post("/history/delete/:id", protectRoute, async (req, res) => {
   try {
     await Chat.deleteOne({ _id: req.params.id, userId: req.session.userId });
     res.redirect("/history");
@@ -129,8 +132,8 @@ router.post("/history/delete/:id", async (req, res) => {
   }
 });
 
-// GET Profile Settings Layout Configuration panel
-router.get("/profile", async (req, res) => {
+// GET Profile Settings Layout Configuration panel (Protected)
+router.get("/profile", protectRoute, async (req, res) => {
   try {
     const user = await User.findById(req.session.userId);
     res.render("profile", {
