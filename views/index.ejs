@@ -1,0 +1,93 @@
+<%- include('partials/header') %>
+
+<header class="site-header">
+  <nav class="nav-bar">
+    <div class="brand-wrapper">
+      <span class="brand-logo"
+        ><i class="fas fa-robot" style="color: var(--purple-primary)"></i> AI
+        Tutor</span
+      >
+    </div>
+    <div class="nav-right-container">
+      <ul class="nav-menu">
+        <li><a href="#" class="nav-link">Features</a></li>
+        <li><a href="#" class="nav-link">About</a></li>
+        <li><a href="#" class="nav-link">Contact</a></li>
+      </ul>
+      <button
+        class="theme-switch-widget globalThemeToggler"
+        aria-label="Toggle App Theme"
+      >
+        <i class="fas fa-sun"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main class="view-wrapper">
+  <section class="hero-layout">
+    <span class="badge"
+      ><i class="far fa-dot-circle"></i> AI Powered Learning</span
+    >
+    <h1 class="hero-title">Your Personal <br /><span>AI Tutor</span></h1>
+    <p class="hero-desc">
+      Get instant answers, explanations, and help with any topic. Learn smarter,
+      not harder.
+    </p>
+    <div class="hero-actions">
+      <a href="/signup" class="btn btn-solid">Get Started</a>
+      <a href="/login" class="btn btn-outline">Login</a>
+    </div>
+
+    <div class="hero-graphic-box">
+      <div
+        style="
+          background: rgba(138, 70, 255, 0.06);
+          padding: 40px;
+          border-radius: 50%;
+          box-shadow: 0 0 60px rgba(138, 70, 255, 0.25);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          position: relative;
+        "
+      >
+        <svg
+          width="140"
+          height="140"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#a855f7"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          style="filter: drop-shadow(0 0 12px rgba(138, 70, 255, 0.65))"
+        >
+          <path d="M12 8V4H8"></path>
+          <rect width="16" height="12" x="4" y="8" rx="2"></rect>
+          <path d="M2 14h2"></path>
+          <path d="M20 14h2"></path>
+          <path d="M15 13v2"></path>
+          <path d="M9 13v2"></path>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="metrics-strip">
+    <div class="glass-card metric-panel">
+      <div class="metric-num">24/7</div>
+      <div class="metric-lbl">Available</div>
+    </div>
+    <div class="glass-card metric-panel">
+      <div class="metric-num">AI Powered</div>
+      <div class="metric-lbl">Smart Responses</div>
+    </div>
+    <div class="glass-card metric-panel">
+      <div class="metric-num">Learn Faster</div>
+      <div class="metric-lbl">Boost Your Skills</div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

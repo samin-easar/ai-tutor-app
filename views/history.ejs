@@ -1,0 +1,47 @@
+<%- include('partials/header') %>
+
+<div class="app-layout-frame">
+    <aside class="app-sidebar-nav">
+        <div class="sidebar-brand"><i class="fas fa-robot"></i> AI Tutor</div>
+        <ul class="sidebar-menu">
+            <li><a href="/dashboard" class="sidebar-link"><i class="fas fa-home" style="width:24px;"></i> Dashboard</a></li>
+            <li><a href="/tutor" class="sidebar-link"><i class="far fa-comment-dots" style="width:24px;"></i> New Chat</a></li>
+            <li><a href="/history" class="sidebar-link active"><i class="fas fa-history" style="width:24px;"></i> Chat History</a></li>
+            <li><a href="/profile" class="sidebar-link"><i class="far fa-user" style="width:24px;"></i> Profile</a></li>
+            <li><a href="#" class="sidebar-link" onclick="alert('System adjustments panel model active.')"><i class="fas fa-cog" style="width:24px;"></i> Settings</a></li>
+            <li class="sidebar-logout"><a href="/logout" class="sidebar-link" style="color: #fc8181;"><i class="fas fa-sign-out-alt" style="width:24px;"></i> Logout</a></li>
+        </ul>
+        <div class="sidebar-theme-wrapper">
+            <button class="sidebar-theme-link-btn globalThemeToggler" aria-label="Toggle App Theme">
+                <span><i class="fas fa-sun theme-icon-indicator"></i> <span class="theme-text-lbl">Theme: Dark</span></span>
+                <i class="fas fa-arrows-rotate"></i>
+            </button>
+        </div>
+    </aside>
+
+    <main class="app-main-content-canvas">
+        <h1 style="margin-bottom: 24px;">Your Saved Conversations</h1>
+
+        <% if (conversations.length === 0) { %>
+            <div class="glass-card" style="text-align: center; color: var(--text-gray);">
+                <p>No historically saved chats located. Launch a session thread above to begin.</p>
+            </div>
+        <% } else { %>
+            <div class="history-list-stack">
+                <% conversations.forEach(function(chat) { %>
+                    <div class="glass-card history-item-row">
+                        <div class="history-meta-box">
+                            <h4><a href="/tutor?chatId=<%= chat._id %>" style="color: var(--text-white); text-decoration: none; font-weight: 600;"><%= chat.title %></a></h4>
+                            <p><i class="far fa-clock"></i> Last Active: <%= chat.updatedAt.toDateString() %></p>
+                        </div>
+                        <form action="/history/delete/<%= chat._id %>" method="POST" onsubmit="return confirm('Are you certain you want to purge this chat log node?');">
+                            <button type="submit" class="btn-delete-trigger"><i class="fas fa-trash-alt"></i> Delete</button>
+                        </form>
+                    </div>
+                <% }); %>
+            </div>
+        <% } %>
+    </main>
+</div>
+
+<%- include('partials/footer') %>

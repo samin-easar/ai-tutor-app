@@ -1,0 +1,89 @@
+<%- include('partials/header') %>
+
+<div class="app-layout-frame">
+  <aside class="app-sidebar-nav">
+    <div class="sidebar-brand"><i class="fas fa-robot"></i> AI Tutor</div>
+    <ul class="sidebar-menu">
+      <li>
+        <a href="/dashboard" class="sidebar-link"
+          ><i class="fas fa-home" style="width: 24px"></i> Dashboard</a
+        >
+      </li>
+      <li>
+        <a href="/tutor" class="sidebar-link"
+          ><i class="far fa-comment-dots" style="width: 24px"></i> New Chat</a
+        >
+      </li>
+      <li>
+        <a href="/history" class="sidebar-link"
+          ><i class="fas fa-history" style="width: 24px"></i> Chat History</a
+        >
+      </li>
+      <li>
+        <a href="/profile" class="sidebar-link active"
+          ><i class="far fa-user" style="width: 24px"></i> Profile</a
+        >
+      </li>
+      <li>
+        <a
+          href="#"
+          class="sidebar-link"
+          onclick="alert('System adjustments panel model active.')"
+          ><i class="fas fa-cog" style="width: 24px"></i> Settings</a
+        >
+      </li>
+      <li class="sidebar-logout">
+        <a href="/logout" class="sidebar-link" style="color: #fc8181"
+          ><i class="fas fa-sign-out-alt" style="width: 24px"></i> Logout</a
+        >
+      </li>
+    </ul>
+    <div class="sidebar-theme-wrapper">
+      <button
+        class="sidebar-theme-link-btn globalThemeToggler"
+        aria-label="Toggle App Theme"
+      >
+        <span
+          ><i class="fas fa-sun theme-icon-indicator"></i>
+          <span class="theme-text-lbl">Theme: Dark</span></span
+        >
+        <i class="fas fa-arrows-rotate"></i>
+      </button>
+    </div>
+  </aside>
+
+  <main class="app-main-content-canvas">
+    <div class="glass-card profile-view-card">
+      <div class="profile-avatar-circle">
+        <%= username.substring(0, 2).toUpperCase() %>
+      </div>
+      <h2><%= username %></h2>
+      <p style="color: var(--text-gray); margin-bottom: 20px">
+        Registered Platform Scholar
+      </p>
+
+      <div class="profile-details-matrix">
+        <div class="profile-matrix-row">
+          <span class="profile-lbl">Username</span>
+          <span class="profile-val"><%= user.username %></span>
+        </div>
+        <div class="profile-matrix-row">
+          <span class="profile-lbl">Email Anchor</span>
+          <span class="profile-val"><%= user.email %></span>
+        </div>
+        <div class="profile-matrix-row">
+          <span class="profile-lbl">Academic Account Plan</span>
+          <span class="profile-val" style="color: var(--neon-blue)"
+            >Free Tier Access Plan</span
+          >
+        </div>
+        <div class="profile-matrix-row">
+          <span class="profile-lbl">Member Joined Node</span>
+          <span class="profile-val"><%= user.createdAt.toDateString() %></span>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<%- include('partials/footer') %>

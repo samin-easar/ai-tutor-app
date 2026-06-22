@@ -1,0 +1,50 @@
+<%- include('partials/header') %>
+
+<div class="app-layout-frame">
+    <aside class="app-sidebar-nav">
+        <div class="sidebar-brand"><i class="fas fa-robot"></i> AI Tutor</div>
+        <ul class="sidebar-menu">
+            <li><a href="/dashboard" class="sidebar-link"><i class="fas fa-home" style="width:24px;"></i> Dashboard</a></li>
+            <li><a href="/tutor" class="sidebar-link active"><i class="far fa-comment-dots" style="width:24px;"></i> New Chat</a></li>
+            <li><a href="/history" class="sidebar-link"><i class="fas fa-history" style="width:24px;"></i> Chat History</a></li>
+            <li><a href="/profile" class="sidebar-link"><i class="far fa-user" style="width:24px;"></i> Profile</a></li>
+            <li><a href="#" class="sidebar-link" onclick="alert('System adjustments panel model active.')"><i class="fas fa-cog" style="width:24px;"></i> Settings</a></li>
+            <li class="sidebar-logout"><a href="/logout" class="sidebar-link" style="color: #fc8181;"><i class="fas fa-sign-out-alt" style="width:24px;"></i> Logout</a></li>
+        </ul>
+        <div class="sidebar-theme-wrapper">
+            <button class="sidebar-theme-link-btn globalThemeToggler" aria-label="Toggle App Theme">
+                <span><i class="fas fa-sun theme-icon-indicator"></i> <span class="theme-text-lbl">Theme: Dark</span></span>
+                <i class="fas fa-arrows-rotate"></i>
+            </button>
+        </div>
+    </aside>
+
+    <main class="app-main-content-canvas">
+        <div class="chat-workspace-frame">
+            <div class="chat-scroller-view" id="chatScrollerViewAnchor">
+                <% if (!activeChat || activeChat.messages.length === 0) { %>
+                    <div class="chat-bubble-row ai-type">
+                        <div class="chat-message-bubble">
+                            <p>Hello <%= username %>! I am your AI Tutor core engine. Ask me anything about Mathematics, Engineering, Code Design, or Database normalization architectures!</p>
+                        </div>
+                    </div>
+                <% } else { %>
+                    <% activeChat.messages.forEach(function(msg) { %>
+                        <div class="chat-bubble-row <%= msg.sender === 'user' ? 'user-type' : 'ai-type' %>">
+                            <div class="chat-message-bubble">
+                                <p><%- msg.text.replace(/\n/g, '<br>') %></p>
+                            </div>
+                        </div>
+                    <% }); %>
+                <% } %>
+            </div>
+
+            <form id="chatInputFormPipeline" class="chat-input-row-pipeline">
+                <input type="text" id="userPromptInputField" placeholder="Ask anything to learn smarter..." autocomplete="off" required>
+                <button type="submit" class="btn-send"><i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </main>
+</div>
+
+<%- include('partials/footer') %>

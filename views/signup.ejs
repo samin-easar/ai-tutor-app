@@ -1,0 +1,68 @@
+<%- include('partials/header') %>
+
+<header class="site-header">
+    <nav class="nav-bar">
+        <div class="brand-wrapper">
+            <a href="/" style="text-decoration: none; color: inherit;" class="brand-logo">
+                <i class="fas fa-robot" style="color: var(--purple-primary);"></i> AI Tutor
+            </a>
+        </div>
+        <div class="nav-right-container">
+            <ul class="nav-menu" style="margin-right: 16px;">
+                <li><a href="/login" class="nav-link">Login</a></li>
+            </ul>
+            <button class="theme-switch-widget globalThemeToggler" aria-label="Toggle App Theme">
+                <i class="fas fa-sun"></i>
+            </button>
+        </div>
+    </nav>
+</header>
+
+<main class="view-wrapper">
+    <div class="glass-card auth-container">
+        <div class="auth-header">
+            <h2>Create Your Account</h2>
+            <p>Join thousands of students learning smarter.</p>
+        </div>
+
+        <% if (error) { %>
+            <div class="alert-danger"><i class="fas fa-exclamation-circle"></i> <%= error %></div>
+        <% } %>
+
+        <form action="/signup" method="POST">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" class="form-control" placeholder="Enter your username" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="password-input-wrapper">
+                    <input type="password" id="password" name="password" class="form-control" placeholder="Create a password" required>
+                    <button type="button" class="password-visibility-toggle" onclick="togglePasswordVisibility('password')">
+                        <i class="far fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-solid" style="width: 100%; margin-top: 8px;">Sign Up</button>
+        </form>
+
+        <div class="divider-or-row">or continue with</div>
+
+        <div class="social-auth-stack">
+            <button class="btn-social-provider" onclick="alert('Social single sign-on strategy mock active.')">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google" style="width:18px; height:18px;"> Continue with Google
+            </button>
+            <button class="btn-social-provider" onclick="alert('Social single sign-on strategy mock active.')">
+                <i class="fab fa-github" style="font-size: 1.2rem;"></i> Continue with GitHub
+            </button>
+        </div>
+
+        <p class="auth-footer-text">Already have an account? <a href="/login">Login</a></p>
+    </div>
+</main>
+
+<%- include('partials/footer') %>

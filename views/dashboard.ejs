@@ -1,0 +1,170 @@
+<%- include('partials/header') %>
+
+<div class="app-layout-frame">
+  <aside class="app-sidebar-nav">
+    <div class="sidebar-brand"><i class="fas fa-robot"></i> AI Tutor</div>
+    <ul class="sidebar-menu">
+      <li>
+        <a href="/dashboard" class="sidebar-link active"
+          ><i class="fas fa-home" style="width: 24px"></i> Dashboard</a
+        >
+      </li>
+      <li>
+        <a href="/tutor" class="sidebar-link"
+          ><i class="far fa-comment-dots" style="width: 24px"></i> New Chat</a
+        >
+      </li>
+      <li>
+        <a href="/history" class="sidebar-link"
+          ><i class="fas fa-history" style="width: 24px"></i> Chat History</a
+        >
+      </li>
+      <li>
+        <a href="/profile" class="sidebar-link"
+          ><i class="far fa-user" style="width: 24px"></i> Profile</a
+        >
+      </li>
+      <li>
+        <a
+          href="#"
+          class="sidebar-link"
+          onclick="alert('System adjustments panel model active.')"
+          ><i class="fas fa-cog" style="width: 24px"></i> Settings</a
+        >
+      </li>
+      <li class="sidebar-logout">
+        <a href="/logout" class="sidebar-link" style="color: #fc8181"
+          ><i class="fas fa-sign-out-alt" style="width: 24px"></i> Logout</a
+        >
+      </li>
+    </ul>
+    <div class="sidebar-theme-wrapper">
+      <button
+        class="sidebar-theme-link-btn globalThemeToggler"
+        aria-label="Toggle App Theme"
+      >
+        <span
+          ><i class="fas fa-sun theme-icon-indicator"></i>
+          <span class="theme-text-lbl">Theme: Dark</span></span
+        >
+        <i class="fas fa-arrows-rotate"></i>
+      </button>
+    </div>
+  </aside>
+
+  <main class="app-main-content-canvas">
+    <h1 class="dashboard-welcome">Welcome back, <%= username %>! 👋</h1>
+    <p class="dashboard-subtitle">What would you like to learn today?</p>
+
+    <div class="dashboard-actions-grid">
+      <div class="glass-card action-card">
+        <div style="display: flex; gap: 16px; align-items: start">
+          <div
+            style="
+              background: rgba(138, 70, 255, 0.1);
+              padding: 14px;
+              border-radius: 12px;
+              color: var(--purple-primary);
+              font-size: 1.4rem;
+            "
+          >
+            <i class="fas fa-sliders"></i>
+          </div>
+          <div>
+            <h3>Start New Chat</h3>
+            <p>Ask anything and get AI powered answers.</p>
+            <a
+              href="/tutor"
+              class="btn btn-solid"
+              style="padding: 10px 24px; font-size: 0.95rem"
+              >New Chat</a
+            >
+          </div>
+        </div>
+      </div>
+      <div class="glass-card action-card">
+        <div style="display: flex; gap: 16px; align-items: start">
+          <div
+            style="
+              background: rgba(0, 212, 255, 0.1);
+              padding: 14px;
+              border-radius: 12px;
+              color: var(--neon-blue);
+              font-size: 1.4rem;
+            "
+          >
+            <i class="far fa-file-alt"></i>
+          </div>
+          <div>
+            <h3>View Chat History</h3>
+            <p>Browse your previous conversations.</p>
+            <a
+              href="/history"
+              class="btn btn-outline"
+              style="padding: 10px 24px; font-size: 0.95rem"
+              >View History</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quick-topics-box" style="margin-bottom: 40px">
+      <h3>Quick Topics</h3>
+      <div class="topic-pills-row">
+        <button class="topic-pill" data-topic="Mathematics">Math</button>
+        <button class="topic-pill" data-topic="Physics">Physics</button>
+        <button class="topic-pill" data-topic="Chemistry">Chemistry</button>
+        <button class="topic-pill" data-topic="Biology">Biology</button>
+        <button class="topic-pill" data-topic="Computer Science">
+          Computer Science
+        </button>
+        <button class="topic-pill" data-topic="History">History</button>
+      </div>
+    </div>
+
+    <div
+      class="glass-card"
+      style="
+        padding: 40px;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(
+          115deg,
+          rgba(14, 20, 44, 0.7) 0%,
+          rgba(99, 34, 239, 0.05) 100%
+        );
+      "
+    >
+      <p
+        style="
+          font-size: 1.3rem;
+          font-style: italic;
+          line-height: 1.6;
+          max-width: 80%;
+          margin-bottom: 14px;
+          font-weight: 500;
+        "
+      >
+        "Education is the most powerful weapon which you can use to change the
+        world."
+      </p>
+      <span style="color: var(--text-gray); font-size: 0.95rem"
+        >— Nelson Mandela</span
+      >
+      <i
+        class="fas fa-quote-right"
+        style="
+          position: absolute;
+          right: 40px;
+          bottom: 20px;
+          font-size: 5rem;
+          color: var(--purple-primary);
+          opacity: 0.08;
+        "
+      ></i>
+    </div>
+  </main>
+</div>
+
+<%- include('partials/footer') %>

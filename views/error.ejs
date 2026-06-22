@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+<main class="view-wrapper" style="text-align: center; margin-top: 100px">
+  <div
+    class="glass-card"
+    style="max-width: 500px; margin: 0 auto; padding: 40px"
+  >
+    <i
+      class="fas fa-triangle-exclamation"
+      style="font-size: 3.5rem; color: #f87171; margin-bottom: 20px"
+    ></i>
+    <h2>System Exception Triggered</h2>
+    <p style="color: var(--text-gray); margin: 16px 0 24px"><%= message %></p>
+    <a href="/" class="btn btn-solid">Return to Baseline Gateway</a>
+  </div>
+</main>
+<%- include('partials/footer') %>
