@@ -90,27 +90,27 @@ The execution runtime engine is fully driven by `public/js/main.js` and contains
 
 ### 1. User Document Collection Schema
 
-````javascript
+javascript
 {
-  username: { type: String, required: true, unique: true, trim: true },
-  email:    { type: String, required: true, unique: true, trim: true, lowercase: true },
-  password: { type: String, required: true },
-  createdAt:{ type: Date,   default: Date.now }
-}```
+username: { type: String, required: true, unique: true, trim: true },
+email: { type: String, required: true, unique: true, trim: true, lowercase: true },
+password: { type: String, required: true },
+createdAt:{ type: Date, default: Date.now }
+}
 
 ###2. Chat Conversation Vault Schema
 
 {
-  userId:    { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
-  title:     { type: String, required: true, default: 'New Conversation' },
-  messages:  [
-    {
-      sender:    { type: String, enum: ['user', 'ai'], required: true },
-      text:      { type: String, required: true },
-      timestamp: { type: Date,   default: Date.now }
-    }
-  ],
-  updatedAt: { type: Date,   default: Date.now }
+userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+title: { type: String, required: true, default: 'New Conversation' },
+messages: [
+{
+sender: { type: String, enum: ['user', 'ai'], required: true },
+text: { type: String, required: true },
+timestamp: { type: Date, default: Date.now }
+}
+],
+updatedAt: { type: Date, default: Date.now }
 }
 
 ## **CORE FEATURES DEVELOPED**
@@ -133,7 +133,6 @@ The execution runtime engine is fully driven by `public/js/main.js` and contains
 
 - Model Model Name: gemini-2.5-flash
 
-
 ## **PROCEDURE TO RUN THE APP INFRASTRUCTURE**
 
 - Clone the Repository Workspace: Deposit all structural code configuration files inside your local project path directory (ai-tutor-app/).
@@ -141,6 +140,7 @@ The execution runtime engine is fully driven by `public/js/main.js` and contains
 - Install Application Dependencies: Fire up your local terminal prompt inside the project folder root and run: npm install
 
 - Configure Environment Control Variables: Create a blank .env configuration file directly inside the folder root path and supply valid parameter properties:
+
 1. PORT=3000
 2. MONGO_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net/ai_tutor_db
 3. SESSION_SECRET=your_custom_long_cryptographic_secret_string_here
@@ -165,4 +165,3 @@ The execution runtime engine is fully driven by `public/js/main.js` and contains
 - Mongoose ODM Documentation Matrix: https://mongoosejs.com/docs/guide.html
 
 - Render.com Hosting Infrastructure Deploy Guides: https://render.com/docs
-````
