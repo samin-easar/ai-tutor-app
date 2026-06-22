@@ -98,7 +98,7 @@ password: { type: String, required: true },
 createdAt:{ type: Date, default: Date.now }
 }
 
-###2. Chat Conversation Vault Schema
+##2. Chat Conversation Vault Schema
 
 {
 userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
