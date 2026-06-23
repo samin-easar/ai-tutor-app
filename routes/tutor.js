@@ -16,12 +16,6 @@ const protectRoute = (req, res, next) => {
   next();
 };
 
-/* 
-  NOTE: We removed the global router.use(protectRoute) line from here.
-  Instead, we pass 'protectRoute' directly into individual routes below.
-  This stops it from intercepting and blocking the main Home Page layout!
-*/
-
 // GET Dashboard Layout (Protected)
 router.get("/dashboard", protectRoute, async (req, res) => {
   res.render("dashboard", {

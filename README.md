@@ -1,4 +1,4 @@
-**AI Tutor — GenAI Professional Web Application**
+**AI Tutor - GenAI Professional Web Application**
 
 ---
 
@@ -98,7 +98,7 @@ password: { type: String, required: true },
 createdAt:{ type: Date, default: Date.now }
 }
 
-##2. Chat Conversation Vault Schema
+**2. Chat Conversation Vault Schema**
 
 {
 userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
@@ -143,8 +143,8 @@ updatedAt: { type: Date, default: Date.now }
 
 1. PORT=3000
 2. MONGO_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net/ai_tutor_db
-3. SESSION_SECRET=your_custom_long_cryptographic_secret_string_here
-4. GEMINI_API_KEY=your_actual_AQ_or_AIza_google_studio_signature_key
+3. SESSION_SECRET=my_custom_long_cryptographic_secret_string_here
+4. GEMINI_API_KEY=my_actual_AQ_or_AIza_google_studio_signature_key
 
 - Initialize Cloud Access Approvals: Ensure your MongoDB Atlas project network access is configured to allow inbound connection targets from anywhere (0.0.0.0/0) so dynamic execution nodes communicate safely.
 
